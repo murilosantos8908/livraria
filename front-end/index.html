@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Áurea - Aluguel de Livros</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>Biblioteca Áurea</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" onclick="showSection('dashboard')" class="nav-item active" id="nav-dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" onclick="showSection('livros')" class="nav-item" id="nav-livros">
+                    <i class="fas fa-book"></i>
+                    <span>Livros</span>
+                </a>
+                <a href="#" onclick="showSection('alunos')" class="nav-item" id="nav-alunos">
+                    <i class="fas fa-users"></i>
+                    <span>Alunos</span>
+                </a>
+                <a href="#" onclick="showSection('emprestimos')" class="nav-item" id="nav-emprestimos">
+                    <i class="fas fa-hand-holding"></i>
+                    <span>Empréstimos</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Buscar...">
+                </div>
+                
+                <div class="user-info">
+                    <div class="notification">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge" id="notification-count">3</span>
+                    </div>
+                    <div class="profile">
+                        <img src="https://via.placeholder.com/40" alt="Admin">
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="content-section active">
+                <h1 class="section-title">Dashboard</h1>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-book text-blue-600"></i>
+                        <div>
+                            <h3>248</h3>
+                            <p>Livros Cadastrados</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users text-yellow-500"></i>
+                        <div>
+                            <h3>156</h3>
+                            <p>Alunos Cadastrados</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-hand-holding text-green-600"></i>
+                        <div>
+                            <h3>42</h3>
+                            <p>Empréstimos Ativos</p>
+                        </div>
+                    </div>
+                    <div class="stat-card overdue">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div>
+                            <h3>8</h3>
+                            <p>Em Atraso</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-loans">
+                    <h2>Empréstimos Recentes</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Aluno</th>
+                                <th>Livro</th>
+                                <th>Data Empréstimo</th>
+                                <th>Previsão</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-loans-body">
+                            <!-- JS populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Livros Section -->
+            <section id="livros-section" class="content-section">
+                <div class="section-header">
+                    <h1 class="section-title">Livros</h1>
+                    <button class="btn-primary" onclick="openBookModal()">
+                        <i class="fas fa-plus"></i> Novo Livro
+                    </button>
+                </div>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Título</th>
+                            <th>Autor</th>
+                            <th>Disponível</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="books-table-body">
+                        <!-- JS populated -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Alunos Section -->
+            <section id="alunos-section" class="content-section">
+                <div class="section-header">
+                    <h1 class="section-title">Alunos</h1>
+                    <button class="btn-primary" onclick="openStudentModal()">
+                        <i class="fas fa-plus"></i> Novo Aluno
+                    </button>
+                </div>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Matrícula</th>
+                            <th>Nome</th>
+                            <th>Turma</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="students-table-body">
+                        <!-- JS populated -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Empréstimos Section -->
+            <section id="emprestimos-section" class="content-section">
+                <div class="section-header">
+                    <h1 class="section-title">Empréstimos</h1>
+                    <button class="btn-primary" onclick="openLoanModal()">
+                        <i class="fas fa-plus"></i> Novo Empréstimo
+                    </button>
+                </div>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Aluno</th>
+                            <th>Livro</th>
+                            <th>Data Empréstimo</th>
+                            <th>Previsão Devolução</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="loans-table-body">
+                        <!-- JS populated -->
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <!-- Book Modal -->
+    <div id="book-modal" class="modal">
+        <div class="modal-content">
+            <h2 id="book-modal-title">Novo Livro</h2>
+            <form id="book-form">
+                <input type="hidden" id="book-id">
+                <div class="form-group">
+                    <label>Título</label>
+                    <input type="text" id="book-title" required>
+                </div>
+                <div class="form-group">
+                    <label>Autor</label>
+                    <input type="text" id="book-author" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModals()">Cancelar</button>
+                    <button type="submit" class="btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Student Modal -->
+    <div id="student-modal" class="modal">
+        <div class="modal-content">
+            <h2 id="student-modal-title">Novo Aluno</h2>
+            <form id="student-form">
+                <input type="hidden" id="student-id">
+                <div class="form-group">
+                    <label>Nome</label>
+                    <input type="text" id="student-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Matrícula</label>
+                    <input type="text" id="student-matricula" required>
+                </div>
+                <div class="form-group">
+                    <label>Turma</label>
+                    <input type="text" id="student-turma" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModals()">Cancelar</button>
+                    <button type="submit" class="btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loan Modal -->
+    <div id="loan-modal" class="modal">
+        <div class="modal-content">
+            <h2>Novo Empréstimo</h2>
+            <form id="loan-form">
+                <div class="form-group">
+                    <label>Aluno</label>
+                    <select id="loan-student" required>
+                        <!-- JS populated -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Livro</label>
+                    <select id="loan-book" required>
+                        <!-- JS populated -->
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModals()">Cancelar</button>
+                    <button type="submit" class="btn-primary">Registrar Empréstimo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Sample Data
+        let books = [
+            { id: 1, title: "O Pequeno Príncipe", author: "Antoine de Saint-Exupéry", available: true },
+            { id: 2, title: "Dom Casmurro", author: "Machado de Assis", available: false },
+            { id: 3, title: "1984", author: "George Orwell", available: true }
+        ];
+
+        let students = [
+            { id: 1, name: "João Silva", matricula: "2023001", turma: "3º A" },
+            { id: 2, name: "Maria Oliveira", matricula: "2023002", turma: "2º B" }
+        ];
+
+        let loans = [
+            {
+                id: 1,
+                studentName: "João Silva",
+                bookTitle: "Dom Casmurro",
+                loanDate: "2026-05-10",
+                dueDate: "2026-05-17",
+                status: "atraso"
+            },
+            {
+                id: 2,
+                studentName: "Maria Oliveira",
+                bookTitle: "O Pequeno Príncipe",
+                loanDate: "2026-05-15",
+                dueDate: "2026-05-22",
+                status: "normal"
+            }
+        ];
+
+        // Render functions
+        function renderBooks() {
+            const tbody = document.getElementById('books-table-body');
+            tbody.innerHTML = '';
+            
+            books.forEach(book => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${book.id}</td>
+                    <td>${book.title}</td>
+                    <td>${book.author}</td>
+                    <td><span class="status ${book.available ? 'available' : 'borrowed'}">${book.available ? 'Sim' : 'Não'}</span></td>
+                    <td>
+                        <button class="btn-small" onclick="editBook(${book.id})">Editar</button>
+                        <button class="btn-small danger" onclick="deleteBook(${book.id})">Excluir</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderStudents() {
+            const tbody = document.getElementById('students-table-body');
+            tbody.innerHTML = '';
+            
+            students.forEach(student => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${student.matricula}</td>
+                    <td>${student.name}</td>
+                    <td>${student.turma}</td>
+                    <td>
+                        <button class="btn-small" onclick="editStudent(${student.id})">Editar</button>
+                        <button class="btn-small danger" onclick="deleteStudent(${student.id})">Excluir</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderLoans() {
+            const tbody = document.getElementById('loans-table-body');
+            tbody.innerHTML = '';
+            
+            loans.forEach(loan => {
+                const today = new Date();
+                const due = new Date(loan.dueDate);
+                const isOverdue = today > due;
+                
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${loan.studentName}</td>
+                    <td>${loan.bookTitle}</td>
+                    <td>${loan.loanDate}</td>
+                    <td>${loan.dueDate}</td>
+                    <td>
+                        <span class="status ${isOverdue ? 'overdue' : 'normal'}">
+                            ${isOverdue ? 'Em Atraso' : 'Normal'}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn-small" onclick="returnBook(${loan.id})">Devolver</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderRecentLoans() {
+            const tbody = document.getElementById('recent-loans-body');
+            tbody.innerHTML = '';
+            
+            loans.slice(0, 3).forEach(loan => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${loan.studentName}</td>
+                    <td>${loan.bookTitle}</td>
+                    <td>${loan.loanDate}</td>
+                    <td>${loan.dueDate}</td>
+                    <td><span class="status ${loan.status === 'atraso' ? 'overdue' : 'normal'}">${loan.status === 'atraso' ? 'Atraso' : 'Normal'}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function populateLoanSelects() {
+            const studentSelect = document.getElementById('loan-student');
+            const bookSelect = document.getElementById('loan-book');
+            
+            studentSelect.innerHTML = '<option value="">Selecione um aluno</option>';
+            bookSelect.innerHTML = '<option value="">Selecione um livro</option>';
+            
+            students.forEach(s => {
+                const opt = document.createElement('option');
+                opt.value = s.id;
+                opt.textContent = s.name;
+                studentSelect.appendChild(opt);
+            });
+            
+            books.filter(b => b.available).forEach(b => {
+                const opt = document.createElement('option');
+                opt.value = b.id;
+                opt.textContent = b.title;
+                bookSelect.appendChild(opt);
+            });
+        }
+
+        // Modal functions
+        function openBookModal() {
+            document.getElementById('book-modal-title').textContent = 'Novo Livro';
+            document.getElementById('book-form').reset();
+            document.getElementById('book-id').value = '';
+            document.getElementById('book-modal').classList.add('active');
+        }
+
+        function openStudentModal() {
+            document.getElementById('student-modal-title').textContent = 'Novo Aluno';
+            document.getElementById('student-form').reset();
+            document.getElementById('student-id').value = '';
+            document.getElementById('student-modal').classList.add('active');
+        }
+
+        function openLoanModal() {
+            populateLoanSelects();
+            document.getElementById('loan-modal').classList.add('active');
+        }
+
+        function closeModals() {
+            document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
+        }
+
+        // CRUD Operations (simulated)
+        document.getElementById('book-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const id = document.getElementById('book-id').value;
+            const title = document.getElementById('book-title').value;
+            const author = document.getElementById('book-author').value;
+            
+            if (id) {
+                const book = books.find(b => b.id == id);
+                if (book) {
+                    book.title = title;
+                    book.author = author;
+                }
+            } else {
+                const newBook = {
+                    id: Date.now(),
+                    title: title,
+                    author: author,
+                    available: true
+                };
+                books.push(newBook);
+            }
+            
+            renderBooks();
+            closeModals();
+        });
+
+        document.getElementById('student-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const id = document.getElementById('student-id').value;
+            const name = document.getElementById('student-name').value;
+            const matricula = document.getElementById('student-matricula').value;
+            const turma = document.getElementById('student-turma').value;
+            
+            if (id) {
+                const student = students.find(s => s.id == id);
+                if (student) {
+                    student.name = name;
+                    student.matricula = matricula;
+                    student.turma = turma;
+                }
+            } else {
+                const newStudent = {
+                    id: Date.now(),
+                    name: name,
+                    matricula: matricula,
+                    turma: turma
+                };
+                students.push(newStudent);
+            }
+            
+            renderStudents();
+            closeModals();
+        });
+
+        document.getElementById('loan-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const studentId = parseInt(document.getElementById('loan-student').value);
+            const bookId = parseInt(document.getElementById('loan-book').value);
+            
+            const student = students.find(s => s.id === studentId);
+            const book = books.find(b => b.id === bookId);
+            
+            if (!student || !book) return;
+            
+            const loanDate = new Date().toISOString().split('T')[0];
+            const dueDate = new Date();
+            dueDate.setDate(dueDate.getDate() + 7);
+            
+            loans.push({
+                id: Date.now(),
+                studentName: student.name,
+                bookTitle: book.title,
+                loanDate: loanDate,
+                dueDate: dueDate.toISOString().split('T')[0],
+                status: "normal"
+            });
+            
+            book.available = false;
+            
+            renderLoans();
+            renderBooks();
+            renderRecentLoans();
+            closeModals();
+        });
+
+        function editBook(id) {
+            const book = books.find(b => b.id === id);
+            if (!book) return;
+            
+            document.getElementById('book-modal-title').textContent = 'Editar Livro';
+            document.getElementById('book-id').value = book.id;
+            document.getElementById('book-title').value = book.title;
+            document.getElementById('book-author').value = book.author;
+            document.getElementById('book-modal').classList.add('active');
+        }
+
+        function deleteBook(id) {
+            if (confirm('Excluir este livro?')) {
+                books = books.filter(b => b.id !== id);
+                renderBooks();
+            }
+        }
+
+        function editStudent(id) {
+            const student = students.find(s => s.id === id);
+            if (!student) return;
+            
+            document.getElementById('student-modal-title').textContent = 'Editar Aluno';
+            document.getElementById('student-id').value = student.id;
+            document.getElementById('student-name').value = student.name;
+            document.getElementById('student-matricula').value = student.matricula;
+            document.getElementById('student-turma').value = student.turma;
+            document.getElementById('student-modal').classList.add('active');
+        }
+
+        function deleteStudent(id) {
+            if (confirm('Excluir este aluno?')) {
+                students = students.filter(s => s.id !== id);
+                renderStudents();
+            }
+        }
+
+        function returnBook(id) {
+            if (confirm('Confirmar devolução?')) {
+                const loan = loans.find(l => l.id === id);
+                if (!loan) return;
+                
+                const book = books.find(b => b.title === loan.bookTitle);
+                if (book) book.available = true;
+                
+                loans = loans.filter(l => l.id !== id);
+                
+                renderLoans();
+                renderBooks();
+                renderRecentLoans();
+            }
+        }
+
+        // Navigation
+        function showSection(section) {
+            document.querySelectorAll('.content-section').forEach(s => {
+                s.classList.remove('active');
+            });
+            document.getElementById(section + '-section').classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.getElementById('nav-' + section).classList.add('active');
+        }
+
+        // Initialize
+        function init() {
+            renderBooks();
+            renderStudents();
+            renderLoans();
+            renderRecentLoans();
+            
+            // Close modals when clicking outside
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) closeModals();
+                });
+            });
+            
+            // Demo search
+            document.getElementById('search-input').addEventListener('keyup', function() {
+                // Could add live filtering in full version
+            });
+            
+            // Show dashboard by default
+            showSection('dashboard');
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
